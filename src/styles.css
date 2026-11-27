@@ -1,0 +1,163 @@
+:root {
+  --ink: #1c1917;
+  --ink-soft: #44403c;
+  --muted: #78716c;
+  --paper: #f7f6f3;
+  --line: rgba(28, 25, 23, 0.08);
+  --line-strong: rgba(28, 25, 23, 0.16);
+  --glass: rgba(255, 255, 255, 0.62);
+  --shadow: 0 24px 60px rgba(28, 25, 23, 0.08);
+  --radius: 28px;
+  --green: #7cff9a;
+  --g2: #04140a;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: var(--paper); color: var(--ink); }
+body {
+  font-family: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  background-image:
+    radial-gradient(1000px 500px at 8% -10%, #fff, transparent 55%),
+    radial-gradient(800px 400px at 100% 10%, rgba(63, 107, 78, 0.08), transparent 55%);
+}
+button { font: inherit; cursor: pointer; }
+
+.page {
+  width: min(1080px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 80px;
+}
+
+.pill-nav.top {
+  position: sticky;
+  top: 16px;
+  z-index: 10;
+  width: max-content;
+  margin: 0 auto 28px;
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.pill-nav.top a {
+  color: var(--muted);
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-weight: 500;
+}
+.pill-nav.top a:hover { color: var(--ink); background: rgba(255,255,255,0.8); }
+
+.eyebrow {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 500;
+  margin: 0 0 10px;
+}
+h1, h2 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -0.03em; margin: 0; }
+h1 { font-size: clamp(48px, 8vw, 84px); line-height: 0.95; }
+h2 { font-size: 28px; margin-bottom: 10px; }
+.lede { max-width: 44ch; color: var(--ink-soft); line-height: 1.5; font-size: 18px; }
+.hero { padding: 20px 8px 36px; }
+
+.preview-wrap {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 860px) { .preview-wrap, .grid { grid-template-columns: 1fr !important; } }
+
+.device-label, .hint, .meta { color: var(--muted); font-size: 13px; line-height: 1.5; }
+.device-label { letter-spacing: 0.08em; text-transform: uppercase; font-size: 11px; }
+
+.g2 {
+  margin-top: 10px;
+  width: 100%;
+  aspect-ratio: 576 / 288;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(124, 255, 154, 0.08), transparent 50%),
+    var(--g2);
+  border-radius: 24px;
+  border: 1px solid #0b2414;
+  box-shadow: 0 16px 40px rgba(4, 20, 10, 0.35), inset 0 0 0 1px rgba(124, 255, 154, 0.12);
+  color: var(--green);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: "IBM Plex Mono", "SF Mono", ui-monospace, Menlo, monospace;
+}
+.g2 pre {
+  flex: 1;
+  margin: 0;
+  padding: 18px 20px 8px;
+  white-space: pre-wrap;
+  font-size: clamp(11px, 1.7vw, 15px);
+  line-height: 1.35;
+  text-shadow: 0 0 12px rgba(124, 255, 154, 0.35);
+}
+.g2-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  padding: 8px 10px 12px;
+}
+.g2-bar button {
+  background: rgba(124, 255, 154, 0.08);
+  color: var(--green);
+  border: 1px solid rgba(124, 255, 154, 0.35);
+  border-radius: 8px;
+  padding: 8px 6px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.g2-bar button:disabled { opacity: 0.25; }
+.g2-bar button:not(:disabled):hover { background: rgba(124, 255, 154, 0.18); }
+
+.card {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
+  padding: 22px;
+}
+.card.wide { margin-top: 20px; }
+.quote { font-family: "Instrument Serif", Georgia, serif; font-size: 24px; line-height: 1.25; margin: 8px 0 16px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 28px; }
+.grid p, .card p { color: var(--ink-soft); line-height: 1.55; }
+code, .code {
+  font-family: "SF Mono", ui-monospace, Menlo, monospace;
+  font-size: 13px;
+}
+.code {
+  background: #1c1917;
+  color: #f5f5f4;
+  border-radius: 20px;
+  padding: 18px 20px;
+  overflow: auto;
+  line-height: 1.55;
+}
+
+.badge {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.8);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}

@@ -1,0 +1,50 @@
+const p = require('/tmp/pp/node_modules/puppeteer-core');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+(async () => {
+  const b = await p.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox', '--disable-gpu'] });
+  const pg = await b.newPage();
+  await pg.setViewport({ width: 1280, height: 720 });
+  await pg.goto('https://halo-glance.vercel.app/', { waitUntil: 'networkidle0', timeout: 60000 });
+  await sleep(800);
+  await pg.addStyleTag({ content: '#capbar{position:fixed;z-index:99;left:50%;bottom:18px;transform:translateX(-50%);max-width:1100px;background:rgba(28,25,23,.92);color:#fff;padding:12px 26px;border-radius:999px;font:600 18px/1.4 "Instrument Sans",system-ui,sans-serif;text-align:center;pointer-events:none}' });
+  const cap = async (t) => {
+    await pg.evaluate((t) => {
+      let c = document.getElementById('capbar');
+      if (!c) { c = document.createElement('div'); c.id = 'capbar'; document.body.append(c); }
+      c.textContent = t;
+    }, t);
+  };
+  const rec = await pg.screencast({ path: 'work/live.mp4', fps: 25 });
+  await cap('Live companion preview at halo-glance.vercel.app — same state machine as the glasses app');
+  await sleep(4000);
+  await pg.evaluate(() => document.querySelector('#preview')?.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+  await sleep(1500);
+  await cap('Demo inbox, not a live Telegram account. First up: a high-priority direct message.');
+  await sleep(4000);
+  await cap('Reply opens canned lines. This is the write half of the loop.');
+  const reply = await pg.$('button[data-act="left"]');
+  if (reply) await reply.click();
+  await sleep(3500);
+  await cap('Cycle options, then Send queues the reply and confirms it.');
+  const mid = () => pg.$('button[data-act="mid"]');
+  const right = () => pg.$('button[data-act="right"]');
+  if (await mid()) await (await mid()).click();
+  await sleep(1200);
+  if (await mid()) await (await mid()).click();
+  await sleep(1500);
+  if (await right()) await (await right()).click();
+  await sleep(4000);
+  await cap('After the confirmation, Glance advances to the next ranked message.');
+  if (await mid()) await (await mid()).click();
+  await sleep(3000);
+  await cap('Next keeps the message in the queue. Later snoozes it to the end.');
+  if (await mid()) await (await mid()).click();
+  await sleep(2200);
+  if (await right()) await (await right()).click();
+  await sleep(3500);
+  await pg.evaluate(() => document.querySelector('#build')?.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+  await cap('The glasses UI is four Even Hub text containers on a 576×288 canvas, not a squeezed website.');
+  await sleep(4500);
+  await rec.stop();
+  await b.close();
+})();
