@@ -8,12 +8,8 @@
   "permissions": [
     {
       "name": "network",
-      "desc": "Fetch new Telegram messages and send replies through the official Bot API when a bot token is paired.",
+      "desc": "Reserved for a future, opt-in Telegram Bot API path. The current prototype does not call Telegram.",
       "whitelist": ["https://api.telegram.org"]
-    },
-    {
-      "name": "g2-microphone",
-      "desc": "Optional voice replies on G2. The first version also supports canned replies without the microphone."
     }
   ],
   "supported_languages": ["en"]

@@ -128,18 +128,19 @@ export function formatReplyPage(message: GlanceMessage, cursor: number): string 
     "",
     ...lines,
     "",
-    "Tap cycle  ·  Hold not needed  ·  Confirm on Send",
+    "Tap cycle  ·  Confirm is local  ·  Not sent to Telegram",
   ].join("\n");
 }
 
 export function formatConfirm(message: GlanceMessage, reply: string): string {
   return [
-    "QUEUED",
+    "CONFIRMED LOCALLY",
     `To ${message.from}`,
     "",
     `"${reply}"`,
     "",
-    "Tap to return to the next message.",
+    "Not sent to Telegram.",
+    "Tap to continue.",
   ].join("\n");
 }
 
@@ -180,7 +181,7 @@ export function screenText(state: GlanceState): string {
 }
 
 export function actionBar(state: GlanceState): [string, string, string] {
-  if (state.screen === "reply") return ["Prev", "Next option", "Send"];
+  if (state.screen === "reply") return ["Prev", "Next option", "Confirm"];
   if (state.screen === "confirm" || state.screen === "empty") return ["", "Back", ""];
   return ["Reply", "Next", "Later"];
 }
